@@ -66,7 +66,7 @@ def wavelet_filter_window(window):
     x = np.asarray(window, dtype=float)
     if len(x) < 8 or not np.all(np.isfinite(x)):
         return x.copy()
-    wavelet = pywt.Wavelet("db4")
+    wavelet = pywt.Wavelet("db2")  # db2 supports a level-1 transform on a 12-month window
     level = min(1, pywt.dwt_max_level(len(x), wavelet.dec_len))
     if level < 1:
         return x.copy()
