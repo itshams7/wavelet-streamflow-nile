@@ -10,7 +10,7 @@ The original notebook remains useful as a record of the exploratory work. Its he
 
 1. **Chronological split:** the first 80% of each station's time index is used for model fitting; the final 20% is reserved for evaluation. The split is applied to target timestamps.
 2. **Common target:** every model predicts the original GRDC observed discharge. The wavelet-assisted model does not predict a separately denoised target.
-3. **Leakage control:** wavelet filtering is applied independently to each 12-month historical input window. The transform cannot access the future target or observations after the forecast origin.
+3. **Leakage control:** wavelet filtering is applied independently to each 12-month historical input window. The transform cannot access the future target or observations after the forecast origin. The corrected rolling-window implementation uses db2 at level 1 because db4 cannot perform a non-trivial decomposition at level 1 on a 12-value window. This is a revised model specification, not an exact reproduction of the original full-series db4 experiment; the wavelet family should be treated as a sensitivity choice.
 4. **Training-only scaling:** feature and target standardisation parameters are estimated from training samples only.
 5. **Baseline:** persistence predicts the next discharge as the most recent observed discharge in the input window.
 6. **Forecast horizons:** 1, 3, 6 and 12 months are evaluated using rolling-origin windows. For horizons beyond one month, this is a rolling-origin evaluation, not a single fixed-origin 12-month forecast.
